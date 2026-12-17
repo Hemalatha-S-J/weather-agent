@@ -500,7 +500,10 @@ def check_mail_config():
 
 def smtp_connect():
     ctx = ssl.create_default_context()
-    server = smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ctx, timeout=HTTP_TIMEOUT)
+    server = smtplib.SMTP("smtp.gmail.com", 587, timeout=HTTP_TIMEOUT)
+    server.ehlo()
+    server.starttls(context=ctx)
+    server.ehlo()
     server.login(GMAIL_USER, GMAIL_APP_PASSWORD.replace(" ", ""))
     return server
 
